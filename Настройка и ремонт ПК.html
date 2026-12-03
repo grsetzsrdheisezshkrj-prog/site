@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Настройка и ремонт ПК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0b; --panel:#171313; --line:#2e2525; --text:#efe9e6; --muted:#a39a96;
+  --red:#e8262d; --red-d:#b3161c; --glow:rgba(232,38,45,.18);
+  box-sizing:border-box; color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Onest,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;font-weight:700;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:700 18px Unbounded,sans-serif;text-decoration:none}
+.logo b{color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:6px;transition:background .15s}
+.btn:hover{background:var(--red-d)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--red);background:transparent}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 80px}
+.hero h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:46ch;margin:22px 0 30px;font-size:19px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.log{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;font:14px/1.9 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 0 60px var(--glow);overflow-x:auto}
+.log div{white-space:nowrap;opacity:0;animation:ln .3s forwards}
+.log .bad{color:var(--red)} .log .ok{color:#6fcf8d} .log span{color:var(--muted)}
+.log div:nth-child(1){animation-delay:.3s}.log div:nth-child(2){animation-delay:.9s}.log div:nth-child(3){animation-delay:1.5s}
+.log div:nth-child(4){animation-delay:2.1s}.log div:nth-child(5){animation-delay:2.7s}.log div:nth-child(6){animation-delay:3.3s}
+@keyframes ln{to{opacity:1}}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:36px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.srv{padding:26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.srv h3{font-size:18px;margin-bottom:10px}
+.srv p{color:var(--muted);margin:0 0 16px;font-size:16px}
+.price{color:var(--red);font-weight:600}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:700 28px Unbounded,sans-serif;color:var(--red)}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.facts h3{font-size:17px;margin-bottom:8px}
+.facts p{margin:0;color:var(--muted);font-size:16px}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.contact h2{margin:0 0 10px}
+.contact p{margin:0;color:var(--muted)}
+.contact .cta{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:24px}.contact{padding:26px}}
+@media (prefers-reduced-motion:reduce){.log div{animation:none;opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">PC<b>.</b>Сервис</a>
+    <a class="btn ghost" href="#contacts">Связаться</a>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Компьютер тормозит, шумит или не включается?</h1>
+      <p>Найду причину, починю и настрою. Диагностика бесплатна, если вы остаётесь на ремонт.</p>
+      <div class="cta">
+        <a class="btn" href="#contacts">Заказать ремонт</a>
+        <a class="btn ghost" href="#services">Услуги и цены</a>
+      </div>
+    </div>
+    <div class="log" aria-label="Пример диагностики">
+      <div><span>$</span> диагностика --полная</div>
+      <div class="bad">Процессор: 94 °C, сброс частоты</div>
+      <div class="bad">Диск: 312 повреждённых секторов</div>
+      <div><span>$</span> ремонт --начать</div>
+      <div class="ok">Заменена термопаста, очищена система охлаждения</div>
+      <div class="ok">Данные сохранены, ПК работает</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>Что делаю</h2>
+    <div class="services">
+      <div class="srv"><h3>Ремонт компьютеров и ноутбуков</h3><p>Не включается, перезагружается, шумит, греется, нет изображения.</p><span class="price">от 20 €</span></div>
+      <div class="srv"><h3>Установка Windows и программ</h3><p>Чистая установка системы, драйверы, офис, браузеры, антивирус.</p><span class="price">от 25 €</span></div>
+      <div class="srv"><h3>Удаление вирусов</h3><p>Чищу рекламу, майнеры и блокировщики. Восстанавливаю работу системы.</p><span class="price">от 20 €</span></div>
+      <div class="srv"><h3>Чистка и замена термопасты</h3><p>Убираю пыль, меняю термопасту. Компьютер греется меньше и работает тише.</p><span class="price">от 25 €</span></div>
+      <div class="srv"><h3>Апгрейд и сборка ПК</h3><p>Подберу комплектующие под задачи и бюджет, соберу и настрою.</p><span class="price">от 40 €</span></div>
+      <div class="srv"><h3>Восстановление данных</h3><p>Файлы с повреждённых дисков и флешек, перенос на новый компьютер.</p><span class="price">от 30 €</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как проходит ремонт</h2>
+    <ol class="steps">
+      <li><div><b>Вы описываете проблему</b><span>Напишите или позвоните. Часто причину можно назвать сразу.</span></div></li>
+      <li><div><b>Диагностика</b><span>Проверяю железо и систему, называю причину и точную цену до начала работы.</span></div></li>
+      <li><div><b>Ремонт</b><span>Работаю только после вашего согласия. Данные не трогаю.</span></div></li>
+      <li><div><b>Проверка и гарантия</b><span>Тестирую под нагрузкой и отдаю компьютер с гарантией на работу.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Почему ко мне</h2>
+    <div class="facts">
+      <div><h3>Цена до начала работы</h3><p>Никаких доплат в конце.</p></div>
+      <div><h3>Выезд на дом</h3><p>Приеду к вам или заберу компьютер в мастерскую.</p></div>
+      <div><h3>Гарантия на ремонт</h3><p>Если проблема вернётся, исправлю бесплатно.</p></div>
+      <div><h3>Данные в безопасности</h3><p>Ваши файлы остаются вашими.</p></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="contact">
+      <div>
+        <h2>Расскажите, что случилось</h2>
+        <p>Отвечаю в течение часа. Ежедневно с 9:00 до 21:00.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="tel:+37000000000">Позвонить</a>
+        <a class="btn ghost" href="https://t.me/username">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 PC.Сервис. Настройка и ремонт компьютеров.</footer>
+</div>
+</body>
+</html>
